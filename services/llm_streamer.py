@@ -535,7 +535,7 @@ def generate_stream(selected_model, url, google_ai_request, headers, debug_mode)
             if data_str == "[DONE]":
                 if debug_mode:
                     print("Stream finished ([DONE] received).")
-                yield "data: [DONE]\n\n"
+                # yield "data: [DONE]\n\n"
                 break
 
             try:
@@ -629,7 +629,7 @@ def generate_stream(selected_model, url, google_ai_request, headers, debug_mode)
             yield _error_handler.create_error_stream_chunk(
                 "No content received from Google AI."
             )
-            yield "data: [DONE]\n\n"
+        yield "data: [DONE]\n\n"
 
     except Exception as e:
         print(f"Error during streaming: {e}")

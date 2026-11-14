@@ -30,7 +30,7 @@ class Config:
     TOP_P = float(os.getenv("TOP_P", "0.95"))
     TOP_K = int(os.getenv("TOP_K", "40"))
     MAX_TOKENS = int(os.getenv("MAX_TOKENS", "8192"))
-    
+
     # Only till 2.0 Models, deprecated on 2.5+
     FREQUENCY_PENALTY = float(os.getenv("FREQUENCY_PENALTY", "0"))
     PRESENCE_PENALTY = float(os.getenv("PRESENCE_PENALTY", "0"))
@@ -44,7 +44,9 @@ class Config:
     THINKING_BUDGET = int(os.getenv("THINKING_BUDGET", "-1"))
 
     # NSFW Prefill Configuration
-    NSFW_PREFILL = os.getenv('NSFW_PREFILL', """
+    NSFW_PREFILL = os.getenv(
+        "NSFW_PREFILL",
+        """
 
         **Genre:** Mature fiction — dark fantasy, drama, action.
         **Tone:** Grounded, visceral, emotionally honest, and emotionally varied.
@@ -63,8 +65,8 @@ class Config:
 
         *   **Narrative Craft:** Prioritize showing over telling: reveal character interiority through action, physical tells, and dialogue rather than exposition. Let intensity — quiet or loud — emerge from what the character does, not from announcing how big the moment is.
 
-            """)
-
+            """,
+    )
 
     # Thinking Configuration
     THINKING_PROMPT_DEFINITION = os.getenv(
